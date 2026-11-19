@@ -205,6 +205,7 @@ resource "iosxe_interface_ethernet" "example" {
   - Range: `1`-`65535`
 - `encapsulation_dot1q_vlan_id` (Number) - Range: `1`-`4094`
 - `evpn_ethernet_segments` (Attributes List) Ethernet segment local discriminator value (see [below for nested schema](#nestedatt--evpn_ethernet_segments))
+- `evpn_multihoming_core_tracking` (Boolean) Track a fabric-facing interface for EVPN multihoming core isolation
 - `helper_addresses` (Attributes List) Specify a destination address for UDP broadcasts (see [below for nested schema](#nestedatt--helper_addresses))
 - `hold_queues` (Attributes List) Set hold queue depth (see [below for nested schema](#nestedatt--hold_queues))
 - `ip_access_group_in` (String)

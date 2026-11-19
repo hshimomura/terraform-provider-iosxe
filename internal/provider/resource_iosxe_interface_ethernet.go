@@ -79,6 +79,10 @@ func (r *InterfaceEthernetResource) Schema(ctx context.Context, req resource.Sch
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
+			"evpn_multihoming_core_tracking": schema.BoolAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Track a fabric-facing interface for EVPN multihoming core isolation").String,
+				Optional:            true,
+			},
 			"access_session_inherit_disable_autoconf": schema.BoolAttribute{
 				MarkdownDescription: helpers.NewAttributeDescription("Auto Conf").String,
 				Optional:            true,

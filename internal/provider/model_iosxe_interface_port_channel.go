@@ -41,6 +41,7 @@ type InterfacePortChannel struct {
 	Device                             types.String                                         `tfsdk:"device"`
 	Id                                 types.String                                         `tfsdk:"id"`
 	DeleteMode                         types.String                                         `tfsdk:"delete_mode"`
+	EvpnEthernetSegmentAutoLacp        types.Bool                                           `tfsdk:"evpn_ethernet_segment_auto_lacp"`
 	Name                               types.Int64                                          `tfsdk:"name"`
 	Description                        types.String                                         `tfsdk:"description"`
 	Shutdown                           types.Bool                                           `tfsdk:"shutdown"`
@@ -166,6 +167,7 @@ type InterfacePortChannelIpFlowMonitors struct {
 type InterfacePortChannelData struct {
 	Device                             types.String                                             `tfsdk:"device"`
 	Id                                 types.String                                             `tfsdk:"id"`
+	EvpnEthernetSegmentAutoLacp        types.Bool                                               `tfsdk:"evpn_ethernet_segment_auto_lacp"`
 	Name                               types.Int64                                              `tfsdk:"name"`
 	Description                        types.String                                             `tfsdk:"description"`
 	Shutdown                           types.Bool                                               `tfsdk:"shutdown"`
@@ -319,6 +321,13 @@ func (data InterfacePortChannelData) getXPath() string {
 
 func (data InterfacePortChannel) toBodyXML(ctx context.Context, config InterfacePortChannel) string {
 	body := netconf.Body{}
+	if !data.EvpnEthernetSegmentAutoLacp.IsNull() && !data.EvpnEthernetSegmentAutoLacp.IsUnknown() {
+		if data.EvpnEthernetSegmentAutoLacp.ValueBool() {
+			body = helpers.SetFromXPath(body, data.getXPath()+"/Cisco-IOS-XE-l2vpn:evpn/ethernet-segment-auto/ethernet-segment/auto/lacp", "")
+		} else {
+			body = helpers.RemoveFromXPath(body, data.getXPath()+"/Cisco-IOS-XE-l2vpn:evpn/ethernet-segment-auto/ethernet-segment/auto/lacp")
+		}
+	}
 	if !data.Name.IsNull() && !data.Name.IsUnknown() {
 		body = helpers.SetFromXPath(body, data.getXPath()+"/name", strconv.FormatInt(data.Name.ValueInt64(), 10))
 	}
@@ -825,6 +834,15 @@ func (data InterfacePortChannel) toBodyXML(ctx context.Context, config Interface
 // Section below is generated&owned by "gen/generator.go". //template:begin updateFromBodyXML
 
 func (data *InterfacePortChannel) updateFromBodyXML(ctx context.Context, res xmldot.Result) {
+	if value := helpers.GetFromXPath(res, "data"+data.getXPath()+"/Cisco-IOS-XE-l2vpn:evpn/ethernet-segment-auto/ethernet-segment/auto/lacp"); !data.EvpnEthernetSegmentAutoLacp.IsNull() {
+		if value.Exists() {
+			data.EvpnEthernetSegmentAutoLacp = types.BoolValue(true)
+		} else {
+			data.EvpnEthernetSegmentAutoLacp = types.BoolValue(false)
+		}
+	} else {
+		data.EvpnEthernetSegmentAutoLacp = types.BoolNull()
+	}
 	if value := helpers.GetFromXPath(res, "data"+data.getXPath()+"/name"); value.Exists() && !data.Name.IsNull() {
 		data.Name = types.Int64Value(value.Int())
 	} else {
@@ -1700,6 +1718,11 @@ func (data *InterfacePortChannel) updateFromBodyXML(ctx context.Context, res xml
 // Section below is generated&owned by "gen/generator.go". //template:begin fromBodyXML
 
 func (data *InterfacePortChannel) fromBodyXML(ctx context.Context, res xmldot.Result) {
+	if value := helpers.GetFromXPath(res, "data"+data.getXPath()+"/Cisco-IOS-XE-l2vpn:evpn/ethernet-segment-auto/ethernet-segment/auto/lacp"); value.Exists() {
+		data.EvpnEthernetSegmentAutoLacp = types.BoolValue(true)
+	} else {
+		data.EvpnEthernetSegmentAutoLacp = types.BoolValue(false)
+	}
 	if value := helpers.GetFromXPath(res, "data"+data.getXPath()+"/description"); value.Exists() {
 		data.Description = types.StringValue(value.String())
 	}
@@ -2154,6 +2177,11 @@ func (data *InterfacePortChannel) fromBodyXML(ctx context.Context, res xmldot.Re
 // Section below is generated&owned by "gen/generator.go". //template:begin fromBodyDataXML
 
 func (data *InterfacePortChannelData) fromBodyXML(ctx context.Context, res xmldot.Result) {
+	if value := helpers.GetFromXPath(res, "data"+data.getXPath()+"/Cisco-IOS-XE-l2vpn:evpn/ethernet-segment-auto/ethernet-segment/auto/lacp"); value.Exists() {
+		data.EvpnEthernetSegmentAutoLacp = types.BoolValue(true)
+	} else {
+		data.EvpnEthernetSegmentAutoLacp = types.BoolValue(false)
+	}
 	if value := helpers.GetFromXPath(res, "data"+data.getXPath()+"/description"); value.Exists() {
 		data.Description = types.StringValue(value.String())
 	}
@@ -3171,6 +3199,9 @@ func (data *InterfacePortChannel) addDeletedItemsXML(ctx context.Context, state 
 	if !state.Description.IsNull() && data.Description.IsNull() {
 		b = helpers.RemoveFromXPath(b, state.getXPath()+"/description")
 	}
+	if !state.EvpnEthernetSegmentAutoLacp.IsNull() && data.EvpnEthernetSegmentAutoLacp.IsNull() {
+		b = helpers.RemoveFromXPath(b, state.getXPath()+"/Cisco-IOS-XE-l2vpn:evpn/ethernet-segment-auto/ethernet-segment/auto")
+	}
 
 	b = helpers.CleanupRedundantRemoveOperations(b)
 	return b.Res()
@@ -3485,6 +3516,9 @@ func (data *InterfacePortChannel) addDeletePathsXML(ctx context.Context, body st
 	}
 	if !data.Description.IsNull() {
 		b = helpers.RemoveFromXPath(b, data.getXPath()+"/description")
+	}
+	if !data.EvpnEthernetSegmentAutoLacp.IsNull() {
+		b = helpers.RemoveFromXPath(b, data.getXPath()+"/Cisco-IOS-XE-l2vpn:evpn/ethernet-segment-auto/ethernet-segment/auto")
 	}
 
 	b = helpers.CleanupRedundantRemoveOperations(b)

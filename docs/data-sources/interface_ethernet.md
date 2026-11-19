@@ -107,6 +107,7 @@ data "iosxe_interface_ethernet" "example" {
 - `dot1x_timeout_tx_period` (Number) Timeout for supplicant retries
 - `encapsulation_dot1q_vlan_id` (Number)
 - `evpn_ethernet_segments` (Attributes List) Ethernet segment local discriminator value (see [below for nested schema](#nestedatt--evpn_ethernet_segments))
+- `evpn_multihoming_core_tracking` (Boolean) Track a fabric-facing interface for EVPN multihoming core isolation
 - `helper_addresses` (Attributes List) Specify a destination address for UDP broadcasts (see [below for nested schema](#nestedatt--helper_addresses))
 - `hold_queues` (Attributes List) Set hold queue depth (see [below for nested schema](#nestedatt--hold_queues))
 - `id` (String) The path of the retrieved object.

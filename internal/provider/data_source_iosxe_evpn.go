@@ -68,6 +68,10 @@ func (d *EVPNDataSource) Schema(ctx context.Context, req datasource.SchemaReques
 				MarkdownDescription: "The path of the retrieved object.",
 				Computed:            true,
 			},
+			"multihoming_device_id": schema.StringAttribute{
+				MarkdownDescription: "Shared LACP device identifier for an EVPN multihoming pair (IOS XE 26.02.01 model)",
+				Computed:            true,
+			},
 			"replication_type_ingress": schema.BoolAttribute{
 				MarkdownDescription: "Ingress replication",
 				Computed:            true,

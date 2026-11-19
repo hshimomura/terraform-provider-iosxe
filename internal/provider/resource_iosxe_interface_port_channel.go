@@ -88,6 +88,10 @@ func (r *InterfacePortChannelResource) Schema(ctx context.Context, req resource.
 					stringvalidator.OneOf("all", "attributes"),
 				},
 			},
+			"evpn_ethernet_segment_auto_lacp": schema.BoolAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Enable an all-active Ethernet segment with a LACP-derived Type-1 ESI").String,
+				Optional:            true,
+			},
 			"name": schema.Int64Attribute{
 				MarkdownDescription: helpers.NewAttributeDescription("").AddIntegerRangeDescription(1, 512).String,
 				Required:            true,

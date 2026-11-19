@@ -4,6 +4,16 @@ path: /Cisco-IOS-XE-native:native/l2vpn/Cisco-IOS-XE-l2vpn:evpn_cont
 test_tags: [C9000V]
 doc_category: EVPN
 attributes:
+  - yang_name: evpn/multihoming/device-id/id
+    xpath: evpn/multihoming/device-id/id
+    tf_name: multihoming_device_id
+    no_augment_config: true
+    type: String
+    description: Shared LACP device identifier for an EVPN multihoming pair (IOS XE 26.02.01 model)
+    string_patterns: ['^[0-9a-fA-F]{4}\.[0-9a-fA-F]{4}\.[0-9a-fA-F]{4}$']
+    example: 0200.0023.2400
+    exclude_test: true
+    exclude_example: true
   - yang_name: evpn/replication-type/replication-type-choice/ingress/ingress
     xpath: evpn/replication-type/ingress
     tf_name: replication_type_ingress

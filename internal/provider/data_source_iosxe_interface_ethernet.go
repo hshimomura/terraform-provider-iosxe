@@ -68,6 +68,10 @@ func (d *InterfaceEthernetDataSource) Schema(ctx context.Context, req datasource
 				MarkdownDescription: "The path of the retrieved object.",
 				Computed:            true,
 			},
+			"evpn_multihoming_core_tracking": schema.BoolAttribute{
+				MarkdownDescription: "Track a fabric-facing interface for EVPN multihoming core isolation",
+				Computed:            true,
+			},
 			"access_session_inherit_disable_autoconf": schema.BoolAttribute{
 				MarkdownDescription: "Auto Conf",
 				Computed:            true,

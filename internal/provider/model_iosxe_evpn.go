@@ -40,6 +40,7 @@ type EVPN struct {
 	Device                                      types.String   `tfsdk:"device"`
 	Id                                          types.String   `tfsdk:"id"`
 	DeleteMode                                  types.String   `tfsdk:"delete_mode"`
+	MultihomingDeviceId                         types.String   `tfsdk:"multihoming_device_id"`
 	ReplicationTypeIngress                      types.Bool     `tfsdk:"replication_type_ingress"`
 	ReplicationTypeStatic                       types.Bool     `tfsdk:"replication_type_static"`
 	ReplicationTypeP2mp                         types.Bool     `tfsdk:"replication_type_p2mp"`
@@ -66,6 +67,7 @@ type EVPNProfiles struct {
 type EVPNData struct {
 	Device                                      types.String       `tfsdk:"device"`
 	Id                                          types.String       `tfsdk:"id"`
+	MultihomingDeviceId                         types.String       `tfsdk:"multihoming_device_id"`
 	ReplicationTypeIngress                      types.Bool         `tfsdk:"replication_type_ingress"`
 	ReplicationTypeStatic                       types.Bool         `tfsdk:"replication_type_static"`
 	ReplicationTypeP2mp                         types.Bool         `tfsdk:"replication_type_p2mp"`
@@ -118,6 +120,9 @@ func (data EVPNData) getXPath() string {
 
 func (data EVPN) toBodyXML(ctx context.Context, config EVPN) string {
 	body := netconf.Body{}
+	if !data.MultihomingDeviceId.IsNull() && !data.MultihomingDeviceId.IsUnknown() {
+		body = helpers.SetFromXPath(body, data.getXPath()+"/evpn/multihoming/device-id/id", data.MultihomingDeviceId.ValueString())
+	}
 	if !data.ReplicationTypeIngress.IsNull() && !data.ReplicationTypeIngress.IsUnknown() {
 		if data.ReplicationTypeIngress.ValueBool() {
 			body = helpers.SetFromXPath(body, data.getXPath()+"/evpn/replication-type/ingress", "")
@@ -230,6 +235,11 @@ func (data EVPN) toBodyXML(ctx context.Context, config EVPN) string {
 // Section below is generated&owned by "gen/generator.go". //template:begin updateFromBodyXML
 
 func (data *EVPN) updateFromBodyXML(ctx context.Context, res xmldot.Result) {
+	if value := helpers.GetFromXPath(res, "data"+data.getXPath()+"/evpn/multihoming/device-id/id"); value.Exists() && !data.MultihomingDeviceId.IsNull() {
+		data.MultihomingDeviceId = types.StringValue(value.String())
+	} else {
+		data.MultihomingDeviceId = types.StringNull()
+	}
 	if value := helpers.GetFromXPath(res, "data"+data.getXPath()+"/evpn/replication-type/ingress"); !data.ReplicationTypeIngress.IsNull() {
 		if value.Exists() {
 			data.ReplicationTypeIngress = types.BoolValue(true)
@@ -391,6 +401,9 @@ func (data *EVPN) updateFromBodyXML(ctx context.Context, res xmldot.Result) {
 // Section below is generated&owned by "gen/generator.go". //template:begin fromBodyXML
 
 func (data *EVPN) fromBodyXML(ctx context.Context, res xmldot.Result) {
+	if value := helpers.GetFromXPath(res, "data"+data.getXPath()+"/evpn/multihoming/device-id/id"); value.Exists() {
+		data.MultihomingDeviceId = types.StringValue(value.String())
+	}
 	if value := helpers.GetFromXPath(res, "data"+data.getXPath()+"/evpn/replication-type/ingress"); value.Exists() {
 		data.ReplicationTypeIngress = types.BoolValue(true)
 	} else {
@@ -480,6 +493,9 @@ func (data *EVPN) fromBodyXML(ctx context.Context, res xmldot.Result) {
 // Section below is generated&owned by "gen/generator.go". //template:begin fromBodyDataXML
 
 func (data *EVPNData) fromBodyXML(ctx context.Context, res xmldot.Result) {
+	if value := helpers.GetFromXPath(res, "data"+data.getXPath()+"/evpn/multihoming/device-id/id"); value.Exists() {
+		data.MultihomingDeviceId = types.StringValue(value.String())
+	}
 	if value := helpers.GetFromXPath(res, "data"+data.getXPath()+"/evpn/replication-type/ingress"); value.Exists() {
 		data.ReplicationTypeIngress = types.BoolValue(true)
 	} else {
@@ -651,6 +667,9 @@ func (data *EVPN) addDeletedItemsXML(ctx context.Context, state EVPN, body strin
 	if !state.ReplicationTypeIngress.IsNull() && data.ReplicationTypeIngress.IsNull() {
 		b = helpers.RemoveFromXPath(b, state.getXPath()+"/evpn/replication-type/ingress")
 	}
+	if !state.MultihomingDeviceId.IsNull() && data.MultihomingDeviceId.IsNull() {
+		b = helpers.RemoveFromXPath(b, state.getXPath()+"/evpn/multihoming/device-id/id")
+	}
 
 	b = helpers.CleanupRedundantRemoveOperations(b)
 	return b.Res()
@@ -716,6 +735,9 @@ func (data *EVPN) addDeletePathsXML(ctx context.Context, body string) string {
 	}
 	if !data.ReplicationTypeIngress.IsNull() {
 		b = helpers.RemoveFromXPath(b, data.getXPath()+"/evpn/replication-type/ingress")
+	}
+	if !data.MultihomingDeviceId.IsNull() {
+		b = helpers.RemoveFromXPath(b, data.getXPath()+"/evpn/multihoming/device-id/id")
 	}
 
 	b = helpers.CleanupRedundantRemoveOperations(b)

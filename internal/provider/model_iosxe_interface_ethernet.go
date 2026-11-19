@@ -40,6 +40,7 @@ import (
 type InterfaceEthernet struct {
 	Device                                              types.String                                      `tfsdk:"device"`
 	Id                                                  types.String                                      `tfsdk:"id"`
+	EvpnMultihomingCoreTracking                         types.Bool                                        `tfsdk:"evpn_multihoming_core_tracking"`
 	AccessSessionInheritDisableAutoconf                 types.Bool                                        `tfsdk:"access_session_inherit_disable_autoconf"`
 	Type                                                types.String                                      `tfsdk:"type"`
 	Name                                                types.String                                      `tfsdk:"name"`
@@ -244,6 +245,7 @@ type InterfaceEthernetHoldQueues struct {
 type InterfaceEthernetData struct {
 	Device                                              types.String                                          `tfsdk:"device"`
 	Id                                                  types.String                                          `tfsdk:"id"`
+	EvpnMultihomingCoreTracking                         types.Bool                                            `tfsdk:"evpn_multihoming_core_tracking"`
 	AccessSessionInheritDisableAutoconf                 types.Bool                                            `tfsdk:"access_session_inherit_disable_autoconf"`
 	Type                                                types.String                                          `tfsdk:"type"`
 	Name                                                types.String                                          `tfsdk:"name"`
@@ -476,6 +478,13 @@ func (data InterfaceEthernetData) getXPath() string {
 
 func (data InterfaceEthernet) toBodyXML(ctx context.Context, config InterfaceEthernet) string {
 	body := netconf.Body{}
+	if !data.EvpnMultihomingCoreTracking.IsNull() && !data.EvpnMultihomingCoreTracking.IsUnknown() {
+		if data.EvpnMultihomingCoreTracking.ValueBool() {
+			body = helpers.SetFromXPath(body, data.getXPath()+"/Cisco-IOS-XE-l2vpn:evpn/multihoming/core-tracking", "")
+		} else {
+			body = helpers.RemoveFromXPath(body, data.getXPath()+"/Cisco-IOS-XE-l2vpn:evpn/multihoming/core-tracking")
+		}
+	}
 	if !data.AccessSessionInheritDisableAutoconf.IsNull() && !data.AccessSessionInheritDisableAutoconf.IsUnknown() {
 		if data.AccessSessionInheritDisableAutoconf.ValueBool() {
 			body = helpers.SetFromXPath(body, data.getXPath()+"/access-session/inherit/disable/autoconf", "")
@@ -1362,6 +1371,15 @@ func (data InterfaceEthernet) toBodyXML(ctx context.Context, config InterfaceEth
 // Section below is generated&owned by "gen/generator.go". //template:begin updateFromBodyXML
 
 func (data *InterfaceEthernet) updateFromBodyXML(ctx context.Context, res xmldot.Result) {
+	if value := helpers.GetFromXPath(res, "data"+data.getXPath()+"/Cisco-IOS-XE-l2vpn:evpn/multihoming/core-tracking"); !data.EvpnMultihomingCoreTracking.IsNull() {
+		if value.Exists() {
+			data.EvpnMultihomingCoreTracking = types.BoolValue(true)
+		} else {
+			data.EvpnMultihomingCoreTracking = types.BoolValue(false)
+		}
+	} else {
+		data.EvpnMultihomingCoreTracking = types.BoolNull()
+	}
 	if value := helpers.GetFromXPath(res, "data"+data.getXPath()+"/access-session/inherit/disable/autoconf"); !data.AccessSessionInheritDisableAutoconf.IsNull() {
 		if value.Exists() {
 			data.AccessSessionInheritDisableAutoconf = types.BoolValue(true)
@@ -2805,6 +2823,11 @@ func (data *InterfaceEthernet) updateFromBodyXML(ctx context.Context, res xmldot
 // Section below is generated&owned by "gen/generator.go". //template:begin fromBodyXML
 
 func (data *InterfaceEthernet) fromBodyXML(ctx context.Context, res xmldot.Result) {
+	if value := helpers.GetFromXPath(res, "data"+data.getXPath()+"/Cisco-IOS-XE-l2vpn:evpn/multihoming/core-tracking"); value.Exists() {
+		data.EvpnMultihomingCoreTracking = types.BoolValue(true)
+	} else {
+		data.EvpnMultihomingCoreTracking = types.BoolValue(false)
+	}
 	if value := helpers.GetFromXPath(res, "data"+data.getXPath()+"/access-session/inherit/disable/autoconf"); value.Exists() {
 		data.AccessSessionInheritDisableAutoconf = types.BoolValue(true)
 	} else {
@@ -3575,6 +3598,11 @@ func (data *InterfaceEthernet) fromBodyXML(ctx context.Context, res xmldot.Resul
 // Section below is generated&owned by "gen/generator.go". //template:begin fromBodyDataXML
 
 func (data *InterfaceEthernetData) fromBodyXML(ctx context.Context, res xmldot.Result) {
+	if value := helpers.GetFromXPath(res, "data"+data.getXPath()+"/Cisco-IOS-XE-l2vpn:evpn/multihoming/core-tracking"); value.Exists() {
+		data.EvpnMultihomingCoreTracking = types.BoolValue(true)
+	} else {
+		data.EvpnMultihomingCoreTracking = types.BoolValue(false)
+	}
 	if value := helpers.GetFromXPath(res, "data"+data.getXPath()+"/access-session/inherit/disable/autoconf"); value.Exists() {
 		data.AccessSessionInheritDisableAutoconf = types.BoolValue(true)
 	} else {
@@ -5181,6 +5209,9 @@ func (data *InterfaceEthernet) addDeletedItemsXML(ctx context.Context, state Int
 	if !state.AccessSessionInheritDisableAutoconf.IsNull() && data.AccessSessionInheritDisableAutoconf.IsNull() {
 		b = helpers.RemoveFromXPath(b, state.getXPath()+"/access-session/inherit/disable/autoconf")
 	}
+	if !state.EvpnMultihomingCoreTracking.IsNull() && data.EvpnMultihomingCoreTracking.IsNull() {
+		b = helpers.RemoveFromXPath(b, state.getXPath()+"/Cisco-IOS-XE-l2vpn:evpn/multihoming/core-tracking")
+	}
 
 	b = helpers.CleanupRedundantRemoveOperations(b)
 	return b.Res()
@@ -5716,6 +5747,9 @@ func (data *InterfaceEthernet) addDeletePathsXML(ctx context.Context, body strin
 	}
 	if !data.AccessSessionInheritDisableAutoconf.IsNull() {
 		b = helpers.RemoveFromXPath(b, data.getXPath()+"/access-session/inherit/disable/autoconf")
+	}
+	if !data.EvpnMultihomingCoreTracking.IsNull() {
+		b = helpers.RemoveFromXPath(b, data.getXPath()+"/Cisco-IOS-XE-l2vpn:evpn/multihoming/core-tracking")
 	}
 
 	b = helpers.CleanupRedundantRemoveOperations(b)

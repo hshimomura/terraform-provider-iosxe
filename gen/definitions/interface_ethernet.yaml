@@ -7,6 +7,16 @@ test_tags: [C8000V]
 no_delete: true
 doc_category: Interface
 attributes:
+  - yang_name: Cisco-IOS-XE-l2vpn:evpn/multihoming/core-tracking
+    xpath: Cisco-IOS-XE-l2vpn:evpn/multihoming/core-tracking
+    tf_name: evpn_multihoming_core_tracking
+    no_augment_config: true
+    type: Bool
+    type_yang_bool: empty
+    description: Track a fabric-facing interface for EVPN multihoming core isolation
+    example: true
+    exclude_test: true
+    exclude_example: true
   - yang_name: access-session/inherit/disable/autoconf
     example: true
   - yang_name: type

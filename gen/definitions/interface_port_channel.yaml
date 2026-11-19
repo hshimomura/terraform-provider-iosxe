@@ -5,6 +5,17 @@ doc_category: Interface
 default_delete_attributes: true
 test_tags: [C9000V]
 attributes:
+  - yang_name: Cisco-IOS-XE-l2vpn:evpn/ethernet-segment-choice/evpn-auto-case/ethernet-segment-auto/ethernet-segment/auto/lacp
+    xpath: Cisco-IOS-XE-l2vpn:evpn/ethernet-segment-auto/ethernet-segment/auto/lacp
+    tf_name: evpn_ethernet_segment_auto_lacp
+    no_augment_config: true
+    type: Bool
+    type_yang_bool: empty
+    delete_parent: true
+    description: Enable an all-active Ethernet segment with a LACP-derived Type-1 ESI
+    example: true
+    exclude_test: true
+    exclude_example: true
   - yang_name: name
     example: 10
   - yang_name: description

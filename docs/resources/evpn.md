@@ -52,6 +52,7 @@ resource "iosxe_evpn" "example" {
 - `mac_duplication_time` (Number) MAC duplication timer
   - Range: `10`-`36000`
 - `multicast_advertise` (Boolean) Enable and advertise L2 multicast capability
+- `multihoming_device_id` (String) Shared LACP device identifier for an EVPN multihoming pair (IOS XE 26.02.01 model)
 - `profiles` (Attributes List) (see [below for nested schema](#nestedatt--profiles))
 - `replication_type_ingress` (Boolean) Ingress replication
 - `replication_type_mp2mp` (Boolean) mp2mp replication

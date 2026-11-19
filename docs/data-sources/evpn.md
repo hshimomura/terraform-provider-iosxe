@@ -36,6 +36,7 @@ data "iosxe_evpn" "example" {
 - `mac_duplication_limit` (Number) Number of MAC moves within specified time interval
 - `mac_duplication_time` (Number) MAC duplication timer
 - `multicast_advertise` (Boolean) Enable and advertise L2 multicast capability
+- `multihoming_device_id` (String) Shared LACP device identifier for an EVPN multihoming pair (IOS XE 26.02.01 model)
 - `profiles` (Attributes List) (see [below for nested schema](#nestedatt--profiles))
 - `replication_type_ingress` (Boolean) Ingress replication
 - `replication_type_mp2mp` (Boolean) mp2mp replication

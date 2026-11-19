@@ -68,6 +68,10 @@ func (d *InterfacePortChannelDataSource) Schema(ctx context.Context, req datasou
 				MarkdownDescription: "The path of the retrieved object.",
 				Computed:            true,
 			},
+			"evpn_ethernet_segment_auto_lacp": schema.BoolAttribute{
+				MarkdownDescription: "Enable an all-active Ethernet segment with a LACP-derived Type-1 ESI",
+				Computed:            true,
+			},
 			"name": schema.Int64Attribute{
 				MarkdownDescription: "",
 				Required:            true,

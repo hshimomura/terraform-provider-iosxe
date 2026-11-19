@@ -23,6 +23,7 @@ package provider
 import (
 	"context"
 	"fmt"
+	"regexp"
 	"strings"
 
 	"github.com/CiscoDevNet/terraform-provider-iosxe/internal/provider/helpers"
@@ -83,6 +84,13 @@ func (r *EVPNResource) Schema(ctx context.Context, req resource.SchemaRequest, r
 				Optional:            true,
 				Validators: []validator.String{
 					stringvalidator.OneOf("all", "attributes"),
+				},
+			},
+			"multihoming_device_id": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Shared LACP device identifier for an EVPN multihoming pair (IOS XE 26.02.01 model)").String,
+				Optional:            true,
+				Validators: []validator.String{
+					stringvalidator.RegexMatches(regexp.MustCompile(`^[0-9a-fA-F]{4}\.[0-9a-fA-F]{4}\.[0-9a-fA-F]{4}$`), ""),
 				},
 			},
 			"replication_type_ingress": schema.BoolAttribute{

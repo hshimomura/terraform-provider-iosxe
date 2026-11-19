@@ -302,3 +302,16 @@ This includes the upstream fix from commit `670763cc140b6e17ea73a678a8a079f83bdc
 ## See Also
 
 - [Destroying Resources](destroying_resources) — how `delete_mode` and commit behavior interact during destroy.
+
+## All-active LACP Ethernet segments
+
+For IOS XE models that expose automatic Type-1 ESIs, use the Port-channel
+`evpn_ethernet_segment_auto_lacp` attribute and the device's default DF wait
+timer. `multihoming_device_id` on `iosxe_evpn` sets the shared LACP device
+identity without changing SVI MAC addresses. `evpn_multihoming_core_tracking`
+on an Ethernet interface marks existing fabric-facing links for isolation
+detection; attribute deletion must preserve the interface and its routed settings.
+
+These attributes follow the native model retrieved from IOS XE 26.02.01.
+An unconnected LACP bundle remains down; automatic ESI generation, DF election,
+and forwarding resiliency require a connected LACP partner.
