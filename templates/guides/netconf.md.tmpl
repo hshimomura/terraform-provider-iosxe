@@ -19,15 +19,17 @@ work around the missing known-hosts lookup in go-netconf 0.6.0.
 
 ### FlexConnect AP ports on current IOS XE
 
-`spanning_tree_portfast_trunk` uses the current
-`Cisco-IOS-XE-spanning-tree:spanning-tree/portfast-v2/trunk` leaf.
+`spanning_tree_portfast_trunk` uses the native
+`Cisco-IOS-XE-spanning-tree:spanning-tree/portfast/trunk` leaf.
 `access_session_inherit_disable_autoconf` excludes an explicitly managed AP
 trunk from global AutoConf. Otherwise the built-in `LAP_INTERFACE_TEMPLATE`
 can override the configured trunk with access mode and port-security.
 Read effective switchport mode, derived configuration, and per-VLAN forwarding;
 a zero-diff NETCONF plan alone does not detect a derived template override.
-Attribute-only removal owns only the configured leaves and preserves the
-physical interface and explicit BPDU Guard.
+The advertised `portfast-v2/trunk` can read as enabled while CLI and operational
+STP lack trunk PortFast after a destroy/apply cycle; the edge/trunk variant was
+rejected by the device CLI. Use the effective native leaf consistently for
+write, read and scoped deletion. Preserve the interface and BPDU Guard.
 
 ### Key NETCONF Features
 

@@ -14,13 +14,12 @@ func TestAPPortfastDeleteOwnsOnlyTrunkAttribute(t *testing.T) {
 		SpanningTreePortfastTrunk: types.BoolValue(true),
 	}
 	created := model.toBodyXML(context.Background(), model)
-	if !strings.Contains(created, "<portfast-v2><trunk>") || strings.Contains(created, "<portfast>") {
+	if !strings.Contains(created, "<portfast><trunk>") || strings.Contains(created, "<portfast-v2>") {
 		t.Fatalf("AP trunk must use the effective current YANG path: %s", created)
 	}
 	body := model.addDeletePathsXML(context.Background(), "")
 	if strings.Count(body, `operation="remove"`) != 1 ||
-		!strings.Contains(body, `trunk operation="remove"`) ||
-		!strings.Contains(body, "<portfast-v2>") ||
+		!strings.Contains(body, `<portfast><trunk operation="remove"`) ||
 		strings.Contains(body, `GigabitEthernet operation="remove"`) ||
 		strings.Contains(body, "shutdown") || strings.Contains(body, "bpduguard") {
 		t.Fatalf("AP destroy must preserve the interface and all common settings: %s", body)

@@ -167,7 +167,7 @@ data "iosxe_interface_ethernet" "example" {
 - `spanning_tree_portfast` (Boolean) (DEPRECATED) Spanning tree portfast options
 - `spanning_tree_portfast_disable` (Boolean) (DEPRECATED) Disable portfast for this interface
 - `spanning_tree_portfast_edge` (Boolean) (DEPRECATED) Enable portfast edge on the interface
-- `spanning_tree_portfast_trunk` (Boolean) Enable PortFast on trunk ports through the current portfast-v2 leaf
+- `spanning_tree_portfast_trunk` (Boolean) Enable PortFast on trunk ports through the effective native portfast trunk leaf
 - `speed_100` (Boolean) 100 Mbps operation
 - `speed_1000` (Boolean) 1000 Mbps operation
 - `speed_10000` (Boolean) 10000 Mbps operation

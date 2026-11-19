@@ -330,13 +330,13 @@ attributes:
     example: true
   - yang_name: Cisco-IOS-XE-spanning-tree:spanning-tree/portfast/disable
     example: false
-  - yang_name: Cisco-IOS-XE-spanning-tree:spanning-tree/portfast-v2/trunk
+  - yang_name: Cisco-IOS-XE-spanning-tree:spanning-tree/portfast/trunk
     tf_name: spanning_tree_portfast_trunk
     no_augment_config: true
-    xpath: Cisco-IOS-XE-spanning-tree:spanning-tree/portfast-v2/trunk
+    xpath: Cisco-IOS-XE-spanning-tree:spanning-tree/portfast/trunk
     type: Bool
     type_yang_bool: empty
-    description: Enable PortFast on trunk ports through the current portfast-v2 leaf
+    description: Enable PortFast on trunk ports through the effective native portfast trunk leaf
     example: true
   - yang_name: Cisco-IOS-XE-spanning-tree:spanning-tree/portfast/edge
     example: false

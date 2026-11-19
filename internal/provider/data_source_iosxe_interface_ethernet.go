@@ -438,7 +438,7 @@ func (d *InterfaceEthernetDataSource) Schema(ctx context.Context, req datasource
 				Computed:            true,
 			},
 			"spanning_tree_portfast_trunk": schema.BoolAttribute{
-				MarkdownDescription: "Enable PortFast on trunk ports through the current portfast-v2 leaf",
+				MarkdownDescription: "Enable PortFast on trunk ports through the effective native portfast trunk leaf",
 				Computed:            true,
 			},
 			"spanning_tree_portfast_edge": schema.BoolAttribute{

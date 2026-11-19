@@ -543,7 +543,7 @@ func (r *InterfaceEthernetResource) Schema(ctx context.Context, req resource.Sch
 				Optional:            true,
 			},
 			"spanning_tree_portfast_trunk": schema.BoolAttribute{
-				MarkdownDescription: helpers.NewAttributeDescription("Enable PortFast on trunk ports through the current portfast-v2 leaf").String,
+				MarkdownDescription: helpers.NewAttributeDescription("Enable PortFast on trunk ports through the effective native portfast trunk leaf").String,
 				Optional:            true,
 			},
 			"spanning_tree_portfast_edge": schema.BoolAttribute{
